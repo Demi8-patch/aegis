@@ -1,0 +1,7 @@
+{
+  "name": "aegis",
+  "description": "Aegis Agent-Ready Knowledge Compiler Plugin: 10-stage pipeline, read-only MCP 2026-07-28 server, database migrations, and verification tools.",
+  "version": "1.0.0",
+  "author": "Aegis Core Team",
+  "license": "Apache-2.0"
+}

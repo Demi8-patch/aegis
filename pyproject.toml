@@ -1,0 +1,84 @@
+[project]
+name = "aegis"
+version = "0.1.0"
+description = "Aegis - Durable Agent-Ready Knowledge Compiler for AI Agents"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aegis-domain",
+    "aegis-schemas",
+    "aegis-database",
+    "aegis-pipeline",
+    "aegis-providers",
+    "aegis-retrieval",
+    "aegis-storage",
+    "aegis-api",
+    "aegis-mcp",
+    "aegis-worker",
+    "aegis-cli",
+]
+
+[project.scripts]
+aegis = "aegis_cli.main:main"
+aegis-mcp = "aegis_mcp.server:main"
+aegis-api = "aegis_api.main:main"
+aegis-worker = "aegis_worker.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["apps/cli/src/aegis_cli"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.9.0",
+    "aiosqlite>=0.21.0",
+    "httpx>=0.28.0",
+    "aioboto3>=13.0.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/*",
+    "apps/api",
+    "apps/worker",
+    "apps/mcp",
+    "apps/cli",
+]
+
+[tool.uv.sources]
+aegis-domain = { workspace = true }
+aegis-schemas = { workspace = true }
+aegis-database = { workspace = true }
+aegis-pipeline = { workspace = true }
+aegis-providers = { workspace = true }
+aegis-retrieval = { workspace = true }
+aegis-storage = { workspace = true }
+aegis-api = { workspace = true }
+aegis-mcp = { workspace = true }
+aegis-worker = { workspace = true }
+aegis-cli = { workspace = true }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = [
+    "packages/domain/src",
+    "packages/schemas/src",
+    "packages/database/src",
+    "packages/pipeline/src",
+    "packages/providers/src",
+    "packages/retrieval/src",
+    "packages/storage/src",
+    "apps/api/src",
+    "apps/worker/src",
+    "apps/mcp/src",
+    "apps/cli/src",
+]
+

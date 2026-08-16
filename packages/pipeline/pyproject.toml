@@ -1,0 +1,22 @@
+[project]
+name = "aegis-pipeline"
+version = "0.1.0"
+description = "Aegis pipeline state machine, idempotency engine, lease manager, and reconciler"
+requires-python = ">=3.13"
+dependencies = [
+    "aegis-domain",
+    "aegis-schemas",
+    "aegis-database",
+    "aegis-storage",
+    "aegis-providers",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aegis_pipeline"]
+
+[tool.uv.sources]
+aegis-providers = { workspace = true }

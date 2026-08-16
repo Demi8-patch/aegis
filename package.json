@@ -1,0 +1,12 @@
+{
+  "name": "aegis-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter aegis-web dev",
+    "build": "pnpm --filter aegis-web build",
+    "test": "pnpm --filter aegis-web test",
+    "lint": "pnpm --filter aegis-web lint"
+  },
+  "packageManager": "pnpm@10.4.1"
+}

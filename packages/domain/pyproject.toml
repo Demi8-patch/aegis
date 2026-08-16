@@ -1,0 +1,13 @@
+[project]
+name = "aegis-domain"
+version = "0.1.0"
+description = "Aegis pure domain model, business entities, enums, errors, and state machines"
+requires-python = ">=3.13"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aegis_domain"]

@@ -1,0 +1,35 @@
+target-version = "py313"
+line-length = 100
+
+[lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501", # line length handled by formatter
+    "B008", # function calls in arg defaults (FastAPI Depends)
+]
+
+[lint.isort]
+known-first-party = [
+    "aegis_domain",
+    "aegis_schemas",
+    "aegis_database",
+    "aegis_pipeline",
+    "aegis_providers",
+    "aegis_retrieval",
+    "aegis_storage",
+    "aegis_api",
+    "aegis_worker",
+    "aegis_mcp",
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"

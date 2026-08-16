@@ -1,0 +1,25 @@
+[project]
+name = "aegis-api"
+version = "0.1.0"
+description = "Aegis FastAPI Control API Application"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "aegis-domain",
+    "aegis-schemas",
+    "aegis-database",
+    "aegis-pipeline",
+    "aegis-storage",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aegis_api"]
+
+[project.scripts]
+aegis-api = "aegis_api.main:main"
+

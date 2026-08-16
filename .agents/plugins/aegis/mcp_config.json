@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "aegis-knowledge": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "aegis_mcp.server"],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

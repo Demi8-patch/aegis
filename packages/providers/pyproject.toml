@@ -1,0 +1,18 @@
+[project]
+name = "aegis-providers"
+version = "0.1.0"
+description = "Aegis external AI/media provider protocols and interfaces"
+requires-python = ">=3.13"
+dependencies = [
+    "aegis-domain",
+    "aegis-schemas",
+    "openai>=3.1.0",
+    "yt-dlp>=2026.7.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aegis_providers"]

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "11111111-1111-1111-1111-111111111111",
+    "query": "How does Raft leader election work?",
+    "failure_mode": "RETRIEVAL_MISS",
+    "source_type": "GOLDEN_BENCHMARK",
+    "expected_top_item": "Raft Leader Election",
+    "expected_evidence_keywords": [
+      "heartbeat timeout",
+      "leader"
+    ],
+    "min_confidence": 0.8,
+    "min_recall_at_5": 1.0,
+    "source_id": null,
+    "video_id": null,
+    "notes": "Core procedural retrieval for consensus election protocol.",
+    "resolved": true,
+    "failure_count": 0,
+    "created_at": "2026-08-16T20:10:36.427078+00:00",
+    "last_evaluated_at": "2026-08-16T20:10:47.869181+00:00"
+  },
+  {
+    "id": "22222222-2222-2222-2222-222222222222",
+    "query": "What is the Raft consensus algorithm?",
+    "failure_mode": "RETRIEVAL_MISS",
+    "source_type": "GOLDEN_BENCHMARK",
+    "expected_top_item": "Raft Consensus Algorithm",
+    "expected_evidence_keywords": [
+      "state machine",
+      "replication"
+    ],
+    "min_confidence": 0.8,
+    "min_recall_at_5": 1.0,
+    "source_id": null,
+    "video_id": null,
+    "notes": "Fundamental conceptual definition query.",
+    "resolved": true,
+    "failure_count": 0,
+    "created_at": "2026-08-16T20:10:36.427103+00:00",
+    "last_evaluated_at": "2026-08-16T20:10:47.873124+00:00"
+  },
+  {
+    "id": "33333333-3333-3333-3333-333333333333",
+    "query": "How are log entries replicated across cluster nodes?",
+    "failure_mode": "RETRIEVAL_MISS",
+    "source_type": "GOLDEN_BENCHMARK",
+    "expected_top_item": "Log Replication Protocol",
+    "expected_evidence_keywords": [
+      "append entries",
+      "majority"
+    ],
+    "min_confidence": 0.8,
+    "min_recall_at_5": 1.0,
+    "source_id": null,
+    "video_id": null,
+    "notes": "Procedural log replication steps validation.",
+    "resolved": true,
+    "failure_count": 0,
+    "created_at": "2026-08-16T20:10:36.427117+00:00",
+    "last_evaluated_at": "2026-08-16T20:10:47.877048+00:00"
+  },
+  {
+    "id": "44444444-4444-4444-4444-444444444444",
+    "query": "What is the rule for heartbeat timers?",
+    "failure_mode": "RETRIEVAL_MISS",
+    "source_type": "GOLDEN_BENCHMARK",
+    "expected_top_item": "Heartbeat Timer Rule",
+    "expected_evidence_keywords": [
+      "heartbeat",
+      "timeout"
+    ],
+    "min_confidence": 0.75,
+    "min_recall_at_5": 1.0,
+    "source_id": null,
+    "video_id": null,
+    "notes": "Rule invariants retrieval checking.",
+    "resolved": true,
+    "failure_count": 0,
+    "created_at": "2026-08-16T20:10:36.427125+00:00",
+    "last_evaluated_at": "2026-08-16T20:10:47.885562+00:00"
+  },
+  {
+    "id": "655e54dc-b9ec-4a8b-ba4b-c507ee723acd",
+    "query": "What is Paxos consensus?",
+    "failure_mode": "RETRIEVAL_MISS",
+    "source_type": "CAPTURED_FAILURE",
+    "expected_top_item": null,
+    "expected_evidence_keywords": [],
+    "min_confidence": 0.7,
+    "min_recall_at_5": 1.0,
+    "source_id": null,
+    "video_id": null,
+    "notes": "Manually injected failure from CLI.",
+    "resolved": false,
+    "failure_count": 1,
+    "created_at": "2026-08-16T20:10:52.793316+00:00",
+    "last_evaluated_at": "2026-08-16T20:10:52.793321+00:00"
+  }
+]

@@ -1,0 +1,23 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+# Install system dependencies (including ffmpeg for future media operations)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    ffmpeg \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
+
+# Copy project manifests and packages
+COPY pyproject.toml uv.lock* ./
+COPY packages/ packages/
+COPY apps/worker/ apps/worker/
+
+# Sync dependencies using uv
+RUN uv sync --frozen --package aegis-worker
+
+CMD ["uv", "run", "--package", "aegis-worker", "python", "-m", "aegis_worker.main"]

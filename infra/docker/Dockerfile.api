@@ -1,0 +1,24 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
+
+# Copy project manifests and packages
+COPY pyproject.toml uv.lock* ./
+COPY packages/ packages/
+COPY apps/api/ apps/api/
+
+# Sync dependencies using uv
+RUN uv sync --frozen --package aegis-api
+
+EXPOSE 8000
+
+CMD ["uv", "run", "--package", "aegis-api", "uvicorn", "aegis_api.main:app", "--host", "0.0.0.0", "--port", "8000"]

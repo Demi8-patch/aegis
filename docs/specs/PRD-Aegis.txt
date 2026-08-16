@@ -1,0 +1,103 @@
+Product Requirements Document
+1. Product / Feature Name
+Aegis Harvester: Idempotent Knowledge Ingestion & Enhancement Pipeline
+2. Executive Summary
+Aegis Harvester is an autonomous, domain-agnostic, multi-agent pipeline designed to ingest any educational or instructional video playlist, extract structured knowledge, and actively enhance that knowledge before storing it as an agent "skill." The system is strictly idempotent—utilizing a state ledger to guarantee zero redundant compute on previously processed videos. Moving beyond basic transcription, the pipeline captures multimodal context (on-screen text/code) and utilizes an Enhancement Agent to upgrade raw extractions (e.g., adding unit tests to extracted code, expanding missing documentation, or standardizing workflows), resulting in a production-ready, highly enriched intelligence backbone for downstream AI systems.
+3. Background / Context
+Initially conceptualized to process UI/UX "AI Design" workflows, the system's mandate has been expanded to serve as a universal intelligence gatherer. Instructional video playlists (coding, data science, engineering, business operations) represent massive knowledge repositories. However, standard ingestion systems are wasteful, domain-locked, and brittle. They re-process data blindly, miss visual context, and most importantly, they only extract raw data—often porting over the mistakes, incomplete thoughts, or unoptimized code of the video presenter. There is a critical need for a pipeline that not only extracts this knowledge cost-effectively but actively improves and generalizes it for multi-agent use.
+4. Problem Statement
+Current multi-agent ingestion systems fail on three fronts: they waste compute by lacking execution memory (idempotency), they lose critical visual context by relying solely on audio, and they output raw, unoptimized data that requires manual refinement. AI engineers need a universal, cost-efficient pipeline that captures multimodal context from any domain and automatically enhances the extracted artifacts into robust, production-ready skills.
+5. Goals
+ * Domain-Agnostic Extraction: Dynamically adapt extraction schemas to the topic of the playlist (e.g., code repositories, business workflows, design systems, scientific frameworks).
+ * Knowledge Enhancement: Upgrade raw extractions by optimizing code, writing missing documentation, generating edge-case handling, and standardizing formatting.
+ * Strict Idempotency (Zero-Waste Compute): Ensure no video or completed sub-step is ever processed twice unless the source material has changed.
+ * Multimodal Context Capture: Extract intelligence from both audio transcripts and on-screen visual data (OCR of editors, presentations, tools).
+ * Data Integrity: Automatically validate and lint all enriched data before committing it to the knowledge base.
+6. Non-Goals
+ * Execution / Application Building: The system harvests and enhances knowledge; it does not build the final software, UI, or product based on that knowledge.
+ * Video Editing/Summarization: The output is structured data (JSON/Markdown) for AI agents, not human-facing video summaries or clips.
+ * Real-time Streaming Ingestion: Out of scope for v1; focused on asynchronous playlist batch processing.
+7. Target Users / Stakeholders
+ * AI Engineers / MAS Architects: Need enriched, highly structured, and validated knowledge bases to power diverse downstream agents.
+ * RAG Developers: Require high-density, contextually complete documents rather than raw, noisy transcripts.
+ * System Operators: Need a cost-effective, token-efficient pipeline that requires zero babysitting and recovers gracefully from failures.
+8. User Needs / Jobs To Be Done
+ * As an AI Architect, I need the pipeline to dynamically figure out what it's looking at (code vs. business logic vs. design) so I don't have to rewrite the system for every new playlist.
+ * As a Developer, I need the extracted code or workflows to be optimized and documented by the AI, so my agents aren't learning from the presenter's typos or messy drafts.
+ * As a System Operator, I need the pipeline to remember its exact state, so if an API call times out on video #45, it resumes precisely where it left off without wasting tokens.
+9. Proposed Solution
+A 6-stage, ledger-backed multi-agent network featuring a dynamic schema engine and an active enhancement layer:
+ * Ledger Guard Agent: Gates execution. Hashes the video and checks the SQLite State Ledger. Skips if COMPLETED.
+ * Multimodal Ingestion Agent: Fetches transcripts and uses frame-sampling OCR to capture visual context.
+ * Domain-Agnostic Extraction Agent: Uses an LLM to analyze the context, dynamically select/generate a Pydantic schema (e.g., CodeSkill, ProcessWorkflow, DesignSystem), and extract the raw intelligence.
+ * Knowledge Enhancement Agent (NEW): Takes the raw extraction and enriches it. (e.g., refactoring extracted code to modern standards, adding JSDoc/Python docstrings, filling in logical gaps, expanding "how-to" steps into robust standard operating procedures).
+ * Validation & Linting Gate: Programmatically tests the enhanced output (AST parsing for code, schema validation for JSON/Markdown).
+ * Knowledge Indexer: Commits the validated, enriched skill to the Vector DB/File System and marks the Ledger as COMPLETED.
+10. Scope
+In Scope
+ * Dynamic schema generation based on content domain.
+ * Active knowledge enhancement (optimizing, commenting, completing raw data).
+ * YouTube playlist ingestion and metadata extraction.
+ * SQLite/Postgres State Ledger for execution tracking.
+ * Multimodal parsing (Transcript API + Frame OCR).
+ * Automated linting/validation of output.
+ * Export to Knowledge Graph / Vector DB.
+ * Step-level failure recovery logic.
+Out of Scope
+ * Cross-platform ingestion (v1 is YouTube-only).
+ * Downstream agent execution (using the extracted skills).
+Future Considerations
+ * Integrating external API calls in the Enhancement stage (e.g., having the Enhancer agent search official documentation to verify an extracted API endpoint).
+11. Functional Requirements
+ * FR1: Video Fingerprinting: Generate a unique identifier (video_id + last_updated + transcript_hash).
+ * FR2: State Ledger Gate: Query local DB prior to processing. Support statuses: PENDING, IN_PROGRESS_[STEP], FAILED_[STEP], and COMPLETED.
+ * FR3: Multimodal Extraction: Pull transcripts and sample video frames for OCR.
+ * FR4: Dynamic Schema Routing: The Extraction Agent must analyze the first 10% of the content to assign a category label and utilize the corresponding extraction schema.
+ * FR5: Active Enhancement: The Enhancement Agent must apply domain-specific improvements (e.g., if domain is "Code", apply formatting, add unit tests, and resolve deprecated syntax).
+ * FR6: Validation Gate: Enhanced blocks must pass programmatic syntax checks before being marked valid.
+ * FR7: Atomic Commits: Only update the Ledger to COMPLETED after data is successfully indexed.
+ * FR8: State Resume: If execution fails at Step N, the next run must load state and resume exactly at Step N.
+12. User Experience Requirements
+ * CLI / Console Dashboard: Display playlist status clearly (e.g., "Domain: Data Engineering | 5/20 Processed, 14 Skipped, 1 Failed").
+ * Diff Visibility: The console should offer a verbose mode showing the "Diff" between the raw extraction (Step 3) and the enhanced extraction (Step 4) to prove the system's added value.
+ * Clear Audit Trails: When skipped, log [SKIPPED] Video ID: XYZ - Already in Ledger.
+13. User Stories
+ * As an Operator, I want the system to check a local database before downloading, so previously processed videos are instantly bypassed.
+ * As an Architect, I want the system to take messy, on-the-fly code written in a tutorial and enhance it into a fully documented, production-ready module.
+ * As a Developer, I want the pipeline to adapt whether I feed it a LangChain coding tutorial or a business management lecture, generating appropriate schemas for both.
+14. Acceptance Criteria
+ * Idempotency Check: Running the pipeline twice results in zero redundant LLM/OCR calls.
+ * Enhancement Verification: When fed a tutorial containing unoptimized or poorly documented code, the final output must contain standard documentation (e.g., docstrings) and pass standard linting rules not present in the original video.
+ * Domain Agnosticism: The pipeline successfully parses a coding video into a CodeSkill schema and a design video into a DesignSystem schema without manual configuration changes.
+ * Failure Recovery: Simulating a crash at Step 5 (Validation) results in a FAILED_STEP_5 ledger entry, and the subsequent run resumes at Step 5 without re-triggering ingestion, extraction, or enhancement.
+15. Dependencies
+ * Video Fetching: yt-dlp or YouTube Data API.
+ * Vision/OCR: Local OCR or Multimodal LLM API.
+ * Orchestration: LangGraph, CrewAI, or robust Python state machine.
+ * LLM Provider: High-reasoning model (e.g., Claude 3.5 Sonnet or GPT-4o) capable of multi-domain coding, logic enhancement, and dynamic schema adherence.
+ * Database: SQLite (Ledger) and LanceDB/ChromaDB (Vector Storage).
+16. Risks / Constraints
+ * Enhancement Hallucination: The Enhancement Agent might "over-optimize" or hallucinate code/logic that diverges too far from the tutorial's intent. Mitigation: System prompt must constrain enhancements to standardization, documentation, and explicit gap-filling, preserving original logic.
+ * Schema Sprawl: Dynamic schema generation could lead to fragmented, unqueryable databases if every video creates a wildly different schema. Mitigation: Restrict dynamic routing to a fixed menu of robust base schemas (e.g., TechnicalImplementation, TheoreticalConcept, BusinessProcess).
+17. Assumptions
+ * The target playlists contain high-quality, English-language transcripts.
+ * The user's downstream agents are capable of parsing diverse JSON/Markdown structures.
+ * The LLM utilized has sufficient context length to handle the transcript, OCR data, and the prompt overhead required for the Enhancement phase.
+18. Success Metrics
+ * Idempotency Rate: 100% of previously processed videos are skipped.
+ * Enhancement Delta: Percentage of extracted modules where the Enhancement agent successfully applied measurable improvements (e.g., added docstrings, fixed syntax errors).
+ * Schema Accuracy: % of videos correctly routed to the appropriate structural schema based on content.
+ * Token Efficiency: Total API cost per video processed.
+19. Launch / Rollout Considerations
+ * Phase 1 (Domain Testing): Run the pipeline on three distinct single videos (1 Design, 1 Coding, 1 Business Strategy) to verify dynamic schema routing and domain-appropriate enhancement.
+ * Phase 2 (Enhancement Calibration): Audit the "Diffs" between raw extraction and enhanced extraction to tune the Enhancement Agent's prompt against hallucination.
+ * Phase 3 (Playlist Batch): Execute against full, multi-domain playlists.
+ * Phase 4 (Idempotency Test): Re-run immediately post-completion to verify Ledger locks.
+20. Open Questions
+ * How aggressive should the Enhancement Agent be? (e.g., Should it rewrite Python 3.8 tutorial code to use Python 3.12 features, or strictly match the video's version?)
+ * Should the vector database namespace be segmented by the dynamically generated domain schemas, or kept as one unified semantic search space?
+21. Source Context Mapped to PRD
+ * "AI Design playlist" (Original Prompt): Formed the initial context of capturing tutorial knowledge.
+ * "Do not build if already built" (Constraint): Resulted in the core architecture of strict Idempotency (Ledger Guard, state tracking, cost-efficiency).
+ * "Fix to be general purpose not just design" (Latest Prompt): Drove the pivot from a design-specific extractor to a domain-agnostic engine that dynamically routes schemas based on video content (coding, business, science).
+ * "but also enhances..." (Latest Prompt): Caused the creation of the Knowledge Enhancement Agent (Stage 4), shifting the product from a passive data scraper to an active intelligence refiner that upgrades raw tutorials into production-ready agent skills.
